@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Forderungen: Erziehung nach Auschwitz</title>
+    <!-- Include html2pdf.js for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+            --box-bg: #fff;
+            --border-color: #ccc;
+            --primary-color: #2c3e50;
+            --button-hover: #1a252f;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: var(--box-bg);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            font-weight: normal;
+        }
+
+        .prompt-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            background-color: #f1f1f1;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin-bottom: 30px;
+        }
+
+        .demands-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .demand-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .demand-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(44, 62, 80, 0.2);
+        }
+
+        .actions {
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            font-family: inherit;
+        }
+
+        button:hover {
+            background-color: var(--button-hover);
+        }
+
+        /* Printable layout styles (hidden in normal view) */
+        #print-layout {
+            display: none;
+            padding: 40px;
+            background: white;
+            font-family: 'Georgia', serif;
+            color: black;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        #print-layout h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        #print-layout .subtitle {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        #print-layout .prompt-text {
+            background: none;
+            border-left: none;
+            border-bottom: 1px solid #ccc;
+            padding: 0 0 15px 0;
+            margin-bottom: 30px;
+        }
+
+        #print-layout .print-demand {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        #print-layout .print-demand h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        #print-layout .print-demand p {
+            white-space: pre-wrap; /* Keeps line breaks from textareas */
+            margin: 0;
+            padding: 10px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        <div class="header-section">
+            <div class="subtitle">Tutorium: Erziehung nach Auschwitz</div>
+            <h1>Eine Schule nach Adorno</h1>
+            <div class="prompt-text">
+                Erarbeitet 6 konkrete Forderungen, welche Anforderungen eine Schule nach Adorno haben sollte, die das Ziel hat, dass sich Auschwitz nicht wiederholt.
+            </div>
+        </div>
+
+        <div class="demands-container">
+            <div class="demand-item">
+                <label class="demand-label" for="demand-1">Forderung 1</label>
+                <textarea id="demand-1" placeholder="z.B. Die Mündigkeit fördern..."></textarea>
+            </div>
+            <div class="demand-item">
+                <label class="demand-label" for="demand-2">Forderung 2</label>
+                <textarea id="demand-2"></textarea>
+            </div>
+            <div class="demand-item">
+                <label class="demand-label" for="demand-3">Forderung 3</label>
+                <textarea id="demand-3"></textarea>
+            </div>
+            <div class="demand-item">
+                <label class="demand-label" for="demand-4">Forderung 4</label>
+                <textarea id="demand-4"></textarea>
+            </div>
+            <div class="demand-item">
+                <label class="demand-label" for="demand-5">Forderung 5</label>
+                <textarea id="demand-5"></textarea>
+            </div>
+            <div class="demand-item">
+                <label class="demand-label" for="demand-6">Forderung 6</label>
+                <textarea id="demand-6"></textarea>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="generatePDF()">Als PDF herunterladen</button>
+        </div>
+    </div>
+
+    <!-- Hidden layout for PDF generation to prevent text cutoff -->
+    <div id="print-layout">
+        <div class="subtitle">Tutorium: Erziehung nach Auschwitz</div>
+        <h1>6 Forderungen an eine Schule nach Adorno</h1>
+        <div class="prompt-text">
+            Erarbeitet 6 konkrete Forderungen, welche Anforderungen eine Schule nach Adorno haben sollte, die das Ziel hat, dass sich Auschwitz nicht wiederholt.
+        </div>
+        <div id="print-demands-container">
+            <!-- Will be populated by JS -->
+        </div>
+    </div>
+
+    <script>
+        function generatePDF() {
+            // Populate the print layout with textarea values
+            const printContainer = document.getElementById('print-demands-container');
+            printContainer.innerHTML = ''; // Clear previous
+
+            for (let i = 1; i <= 6; i++) {
+                const textareaValue = document.getElementById(`demand-${i}`).value;
+                // Even if empty, we can show it, or we could add placeholder if we wanted to
+                
+                const demandDiv = document.createElement('div');
+                demandDiv.className = 'print-demand';
+                
+                const heading = document.createElement('h3');
+                heading.innerText = `Forderung ${i}`;
+                
+                const textPara = document.createElement('p');
+                textPara.innerText = textareaValue.trim() !== '' ? textareaValue : '(keine Eingabe)';
+                
+                demandDiv.appendChild(heading);
+                demandDiv.appendChild(textPara);
+                
+                printContainer.appendChild(demandDiv);
+            }
+
+            // Temporarily show the print layout for html2pdf
+            const printLayout = document.getElementById('print-layout');
+            printLayout.style.display = 'block';
+
+            // PDF generation options
+            const opt = {
+                margin:       15, // 15mm margin
+                filename:     '6-Forderungen-Adorno.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            // Generate the PDF
+            html2pdf().set(opt).from(printLayout).save().then(() => {
+                // Hide it again after generation
+                printLayout.style.display = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
